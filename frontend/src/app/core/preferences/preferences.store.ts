@@ -83,12 +83,18 @@ function validated(value: any): Preferences {
   };
 }
 
+function defaultsForViewport(): Preferences {
+  const defaults = copy(DEFAULTS);
+  defaults.assistant.visible = !globalThis.matchMedia?.('(max-width: 860px)').matches;
+  return defaults;
+}
+
 function load() {
   try {
     const stored = localStorage.getItem(PREFERENCE_KEY);
-    return stored ? validated(JSON.parse(stored)) : copy(DEFAULTS);
+    return stored ? validated(JSON.parse(stored)) : defaultsForViewport();
   } catch {
-    return copy(DEFAULTS);
+    return defaultsForViewport();
   }
 }
 
@@ -125,6 +131,6 @@ export class PreferencesStore {
     return this.get();
   }
   reset() {
-    return this.save(copy(DEFAULTS));
+    return this.save(defaultsForViewport());
   }
 }
