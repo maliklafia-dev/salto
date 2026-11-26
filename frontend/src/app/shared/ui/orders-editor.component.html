@@ -1,0 +1,50 @@
+<div class="grid">
+  <div class="orders-editor">
+    @for (row of rows; track row; let index = $index) {
+      <div class="order-row">
+        <select aria-label="Sens de l'ordre" [(ngModel)]="row.side" (ngModelChange)="changed()">
+          <option value="BUY">Achat</option>
+          <option value="SELL">Vente</option>
+        </select>
+        <input
+          type="text"
+          [attr.list]="listId"
+          aria-label="Instrument"
+          placeholder="Instrument ou ticker"
+          maxlength="60"
+          autocomplete="off"
+          [(ngModel)]="row.instrument"
+          (ngModelChange)="suggest($event); changed()"
+        />
+        <input
+          type="number"
+          aria-label="Montant en millions d'euros"
+          class="amount"
+          min="0"
+          step="0.5"
+          placeholder="M€"
+          [(ngModel)]="row.millions"
+          (ngModelChange)="changed()"
+        />
+        <button
+          class="btn btn-ghost btn-icon"
+          type="button"
+          aria-label="Supprimer l'ordre"
+          (click)="remove(index)"
+        >
+          ✕
+        </button>
+      </div>
+    }
+  </div>
+  <div class="row">
+    <button class="btn" type="button" [disabled]="rows.length >= 6" (click)="add()">
+      + Ajouter un ordre
+    </button>
+  </div>
+  <datalist [id]="listId">
+    @for (item of suggestions; track item.name) {
+      <option [value]="item.name">{{ item.ticker }} · {{ item.sector || item.type }}</option>
+    }
+  </datalist>
+</div>

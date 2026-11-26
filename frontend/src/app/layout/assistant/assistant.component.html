@@ -1,0 +1,102 @@
+<div class="copilot-head">
+  <h2>Copilote</h2>
+  <button
+    class="btn btn-ghost"
+    id="chat-collapse"
+    type="button"
+    [attr.aria-label]="
+      preferences.value().assistant.collapsed ? 'Développer le copilote' : 'Réduire le copilote'
+    "
+    [attr.aria-expanded]="!preferences.value().assistant.collapsed"
+    aria-controls="copilot-body"
+    (click)="collapse()"
+  >
+    {{ preferences.value().assistant.collapsed ? 'Développer' : 'Réduire' }}</button
+  ><button
+    class="btn btn-ghost"
+    id="chat-close"
+    type="button"
+    aria-label="Masquer le copilote"
+    (click)="hide()"
+  >
+    Masquer
+  </button>
+</div>
+<div id="copilot-body" class="copilot-body" [hidden]="preferences.value().assistant.collapsed">
+  <div class="assistant-size">
+    <label for="chat-width">Largeur du copilote</label
+    ><input
+      id="chat-width"
+      type="range"
+      min="320"
+      max="560"
+      step="8"
+      [value]="preferences.value().assistant.width"
+      (input)="resize($event)"
+    /><output id="chat-width-value" for="chat-width"
+      >{{ preferences.value().assistant.width }} px</output
+    >
+  </div>
+  <div class="thread" id="thread" #thread aria-live="polite">
+    @if (!messages().length) {
+      <div class="welcome">
+        <h3>Que souhaitez-vous simuler ?</h3>
+        <p>
+          {{
+            store.llmEnabled()
+              ? "Posez votre question en langage naturel : le copilote appelle les moteurs Java et n'invente aucun chiffre."
+              : 'Utilisez les actions directes ci-dessous : les moteurs Java calculent les résultats sans appel au modèle.'
+          }}
+        </p>
+        <p class="small muted">Fonds actif : {{ store.currentFund()?.name }}</p>
+      </div>
+    }
+    @for (message of messages(); track $index) {
+      <div class="msg msg-user">{{ message.user }}</div>
+      <div class="msg">
+        <div class="bot-text" [class.typing]="message.pending">
+          <salto-markdown [text]="message.reply" />
+        </div>
+        <div class="msg-bot">
+          @for (widget of message.widgets; track $index) {
+            <salto-widget [type]="widget.type" [data]="widget.data" />
+          }
+          @for (item of message.traces; track $index) {
+            <div class="msg-trace" [title]="(item.capabilitiesCalled || []).join(', ')">
+              {{ trace(item) }}
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+  <details
+    class="demo-drawer"
+    id="demo-drawer"
+    [open]="drawerOpen()"
+    (toggle)="drawerOpen.set($any($event.target).open)"
+  >
+    <summary>Démonstrations</summary>
+    <div class="demos" id="demo-list">
+      @for (demo of demos; track demo.title) {
+        <button class="demo" type="button" (click)="runDemo(demo)">
+          {{ demo.title }}<small>{{ demo.subtitle }}</small>
+        </button>
+      }
+    </div>
+  </details>
+  <form class="composer" id="composer" autocomplete="off" (ngSubmit)="send()">
+    <label class="visually-hidden" for="message">Message au copilote</label
+    ><textarea
+      id="message"
+      name="message"
+      [(ngModel)]="input"
+      rows="1"
+      maxlength="2000"
+      placeholder="Posez une question au copilote…"
+      (keydown)="enter($event)"
+    ></textarea
+    ><button class="btn btn-primary" id="send" type="submit" [disabled]="busy()">Envoyer</button>
+  </form>
+  <div role="status">{{ notice() }}</div>
+</div>

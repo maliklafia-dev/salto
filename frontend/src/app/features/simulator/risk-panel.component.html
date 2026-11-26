@@ -1,0 +1,53 @@
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Risque de marché</h2>
+      <div class="card-sub">
+        @if (available) {
+          {{ report.observations }} observations · mesures historiques indicatives, sans garantie
+          prédictive.
+        } @else {
+          Données insuffisantes : aucun chiffre n’est remplacé par zéro.
+        }
+      </div>
+    </div>
+    <span class="badge neutral"
+      >{{ report.dataQuality === 'MIXED' ? 'MIXED · ' : '' }}{{ quality }}</span
+    >
+  </div>
+  @if (available) {
+    <div class="table-wrap">
+      <table class="data">
+        <thead>
+          <tr>
+            <th scope="col">Indicateur</th>
+            <th scope="col" class="num">Avant</th>
+            <th scope="col" class="num">Après</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (metric of metrics; track metric.key) {
+            <tr>
+              <td>{{ metric.title }}</td>
+              <td class="num">{{ value(report.before[metric.key], metric.fraction) }}</td>
+              <td class="num">{{ value(report.after[metric.key], metric.fraction) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p>{{ report.observations || 0 }} observations disponibles.</p>
+  }
+  <details>
+    <summary>Sources du risque</summary>
+    <ul class="provenance-list">
+      @for (source of report.sources || []; track $index) {
+        <li>
+          {{ source.instrumentId }} · {{ source.provider }} · {{ source.freshness }} ·
+          {{ dateTime(source.asOf) }} · {{ source.closes }} clôtures
+        </li>
+      }
+    </ul>
+  </details>
+</section>

@@ -1,0 +1,72 @@
+@if (error()) {
+  <div class="banner error" role="alert">⚠ {{ error() }}</div>
+} @else if (data(); as cockpit) {
+  <div class="view">
+    <div class="view-head">
+      <div>
+        <h1>Cockpit du mandat</h1>
+        <p>
+          {{ cockpit.mandate }}. Chaque jauge montre la consommation d'une limite : plus l'aiguille
+          est proche de la fin, moins il reste de marge.
+        </p>
+      </div>
+      @if (store.isSandbox()) {
+        <span class="badge sandbox">Bac à sable</span>
+      }
+    </div>
+    <salto-sandbox-banner />
+    <div class="grid cols-3">
+      <div class="kpi">
+        <div class="kpi-label">Encours</div>
+        <div class="kpi-value">{{ millions(cockpit.aumEur) }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Limites en dépassement</div>
+        <div class="kpi-value">{{ breaches() }}</div>
+        <div class="kpi-hint">{{ breaches() ? 'action requise' : 'aucune' }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Limites à surveiller</div>
+        <div class="kpi-value">{{ watch() }}</div>
+        <div class="kpi-hint">au moins 90 % de la limite consommée</div>
+      </div>
+    </div>
+    <section class="card">
+      <div class="card-head"><h2 class="card-title">Consommation des limites</h2></div>
+      <div class="grid fit">
+        @for (item of gauges(); track item.code) {
+          <salto-gauge [data]="item" />
+        }
+      </div>
+    </section>
+    <div class="grid cols-2">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Marge restante par émetteur</h2>
+            <div class="card-sub">Triés par marge croissante, poids look-through</div>
+          </div>
+        </div>
+        <salto-bar-list [items]="issuers()" [max]="issuerMax()" />
+        <div class="small muted">
+          Limite par émetteur : {{ pct(cockpit.issuers[0]?.limitPct ?? 0, 1) }} de l'actif
+          (look-through).
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Écarts sectoriels vs benchmark</h2>
+            <div class="card-sub">En points de pourcentage de l'actif</div>
+          </div>
+        </div>
+        <salto-diverging-bars [items]="sectors()" [band]="cockpit.sectorBandPct" />
+        <div class="small muted">
+          Pointillés : bande autorisée ±{{ pct(cockpit.sectorBandPct, 1) }}.
+        </div>
+      </section>
+    </div>
+  </div>
+} @else {
+  <div class="loading" role="status">Chargement…</div>
+}

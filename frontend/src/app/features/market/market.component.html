@@ -1,0 +1,98 @@
+<div class="view">
+  <div class="view-head">
+    <div>
+      <h1>Marchés</h1>
+      <p>
+        Cours sourcés et alertes de session. Une connexion active ne garantit pas des données LIVE.
+      </p>
+    </div>
+    <button class="btn" type="button" (click)="refresh()" [disabled]="pending">
+      Actualiser les cours
+    </button>
+  </div>
+  <section class="card">
+    <div class="card-head"><h2 class="card-title">Cours du portefeuille</h2></div>
+    <div class="small muted" role="status">{{ connection }}</div>
+    @if (board) {
+      <div class="row">
+        <span class="small">Qualité des sources :</span>
+        @for (quality of qualities; track quality) {
+          <span class="badge neutral">{{ quality }}</span>
+        }
+      </div>
+      <div class="small muted">Tableau reçu : {{ dateTime(board.refreshedAt) }}</div>
+    }
+    @if (failure) {
+      <div class="banner error" role="alert">{{ failure }}</div>
+    }
+    @if (!board) {
+      <div class="loading" role="status">Chargement des cours…</div>
+    } @else if (lines.length) {
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col">Instrument</th>
+              <th scope="col" class="num">Cours</th>
+              <th scope="col">Qualité</th>
+              @if (preferences.sources.details) {
+                <th scope="col">Fournisseur</th>
+                <th scope="col">Date de la source</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (line of lines; track line.instrumentId) {
+              <tr>
+                <td>
+                  {{ line.name }}
+                  <div class="small muted">{{ line.instrumentId }}</div>
+                </td>
+                <td class="num">{{ decimal2(line.price) }} {{ line.currency || '' }}</td>
+                <td>
+                  <span class="badge neutral">{{ line.freshness || 'UNAVAILABLE' }}</span>
+                </td>
+                @if (preferences.sources.details) {
+                  <td>{{ line.provider || 'Indisponible' }}</td>
+                  <td>{{ dateTime(line.asOf) }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (!preferences.sources.details) {
+        <details>
+          <summary>Sources de chaque cours</summary>
+          <ul class="provenance-list">
+            @for (line of lines; track line.instrumentId) {
+              <li>
+                {{ line.instrumentId }} · {{ line.provider }} · {{ line.freshness }} ·
+                {{ dateTime(line.asOf) }}
+              </li>
+            }
+          </ul>
+        </details>
+      }
+    } @else {
+      <p class="muted">
+        Aucun cours ne correspond au filtre. La qualité globale ci-dessus reste celle des sources
+        reçues.
+      </p>
+    }
+  </section>
+  <section class="card" role="region" aria-label="Alertes de session">
+    <h2 class="card-title">Alertes de session</h2>
+    <p class="small muted">
+      Connexions, changements de source et résultats de simulation ; 100 entrées au maximum. Ce fil
+      n’est pas le journal d’audit.
+    </p>
+    <ul class="session-alerts">
+      @for (alert of alerts.get(store.fundId()); track alert.key) {
+        <li>
+          <time [attr.datetime]="alert.at">{{ dateTime(alert.at) }}</time> · {{ alert.message }}
+        </li>
+      }
+    </ul>
+  </section>
+</div>

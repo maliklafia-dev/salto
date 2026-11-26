@@ -1,0 +1,958 @@
+[
+  {
+    "layer": "QUANT_RISK",
+    "sources": [
+      {
+        "instrumentId": "MC.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.351793300Z"
+      },
+      {
+        "instrumentId": "TTE.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.354792400Z"
+      },
+      {
+        "instrumentId": "ASML.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.354792400Z"
+      },
+      {
+        "instrumentId": "SAP.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.355792900Z"
+      },
+      {
+        "instrumentId": "SU.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.355792900Z"
+      },
+      {
+        "instrumentId": "IBE.MC",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.356792700Z"
+      },
+      {
+        "instrumentId": "SAN.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.356792700Z"
+      },
+      {
+        "instrumentId": "ALV.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.356792700Z"
+      },
+      {
+        "instrumentId": "OR.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.357792800Z"
+      },
+      {
+        "instrumentId": "SIE.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.357792800Z"
+      },
+      {
+        "instrumentId": "INGA.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.358793Z"
+      },
+      {
+        "instrumentId": "BNP.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.358793Z"
+      },
+      {
+        "instrumentId": "DTE.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.358793Z"
+      },
+      {
+        "instrumentId": "CS.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.360297100Z"
+      },
+      {
+        "instrumentId": "MUV2.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.360297100Z"
+      },
+      {
+        "instrumentId": "NESN.SW",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.360994700Z"
+      },
+      {
+        "instrumentId": "AZN.L",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.360994700Z"
+      },
+      {
+        "instrumentId": "C50.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.361999800Z"
+      },
+      {
+        "instrumentId": "ENRG.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.361999800Z"
+      },
+      {
+        "instrumentId": "SAN.MC",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.361999800Z"
+      },
+      {
+        "instrumentId": "AI.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.363000200Z"
+      },
+      {
+        "instrumentId": "UCG.MI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.363000200Z"
+      },
+      {
+        "instrumentId": "SAF.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.363000200Z"
+      },
+      {
+        "instrumentId": "AIR.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.363999700Z"
+      },
+      {
+        "instrumentId": "ENEL.MI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.363999700Z"
+      },
+      {
+        "instrumentId": "RMS.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.363999700Z"
+      },
+      {
+        "instrumentId": "ISP.MI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.364999600Z"
+      },
+      {
+        "instrumentId": "DG.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.364999600Z"
+      },
+      {
+        "instrumentId": "BAS.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.366000100Z"
+      },
+      {
+        "instrumentId": "ABI.BR",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.366000100Z"
+      },
+      {
+        "instrumentId": "MBG.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.366000100Z"
+      },
+      {
+        "instrumentId": "ADS.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.366000100Z"
+      },
+      {
+        "instrumentId": "DB1.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.367040700Z"
+      },
+      {
+        "instrumentId": "PRX.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.367040700Z"
+      },
+      {
+        "instrumentId": "BAYN.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.367040700Z"
+      },
+      {
+        "instrumentId": "AD.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.368041200Z"
+      },
+      {
+        "instrumentId": "BMW.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.368041200Z"
+      },
+      {
+        "instrumentId": "ENI.MI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.369041Z"
+      },
+      {
+        "instrumentId": "VOW3.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.369041Z"
+      },
+      {
+        "instrumentId": "KER.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.369041Z"
+      }
+    ]
+  },
+  {
+    "layer": "NEWS",
+    "sources": [
+      {
+        "instrumentId": "ASML.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.408085700Z"
+      },
+      {
+        "instrumentId": "MC.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.422284Z"
+      },
+      {
+        "instrumentId": "IBE.MC",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.423273200Z"
+      },
+      {
+        "instrumentId": "SAP.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.424272700Z"
+      },
+      {
+        "instrumentId": "SU.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "TTE.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "ALV.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "INGA.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.428272400Z"
+      },
+      {
+        "instrumentId": "OR.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.428272400Z"
+      },
+      {
+        "instrumentId": "SAN.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.433272Z"
+      }
+    ]
+  },
+  {
+    "layer": "FUNDAMENTALS",
+    "sources": [
+      {
+        "instrumentId": "ASML.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.415111800Z"
+      },
+      {
+        "instrumentId": "ASML.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.415111800Z"
+      },
+      {
+        "instrumentId": "SAP.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.417110500Z"
+      },
+      {
+        "instrumentId": "AAPL.O",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.417110500Z"
+      },
+      {
+        "instrumentId": "MSFT.O",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.417110500Z"
+      },
+      {
+        "instrumentId": "NVDA.O",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.417110500Z"
+      },
+      {
+        "instrumentId": "MC.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.422284Z"
+      },
+      {
+        "instrumentId": "MC.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.422284Z"
+      },
+      {
+        "instrumentId": "RMS.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.422284Z"
+      },
+      {
+        "instrumentId": "MBG.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.422284Z"
+      },
+      {
+        "instrumentId": "ADS.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.422284Z"
+      },
+      {
+        "instrumentId": "PRX.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.422284Z"
+      },
+      {
+        "instrumentId": "BMW.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.422284Z"
+      },
+      {
+        "instrumentId": "VOW3.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.422284Z"
+      },
+      {
+        "instrumentId": "KER.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.422284Z"
+      },
+      {
+        "instrumentId": "AMZN.O",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.423273200Z"
+      },
+      {
+        "instrumentId": "TSLA.O",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.423273200Z"
+      },
+      {
+        "instrumentId": "HD.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.423273200Z"
+      },
+      {
+        "instrumentId": "7203.T",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.423273200Z"
+      },
+      {
+        "instrumentId": "6758.T",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.423273200Z"
+      },
+      {
+        "instrumentId": "IBE.MC",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.423273200Z"
+      },
+      {
+        "instrumentId": "IBE.MC",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.423273200Z"
+      },
+      {
+        "instrumentId": "ENEL.MI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.424272700Z"
+      },
+      {
+        "instrumentId": "SAP.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.417110500Z"
+      },
+      {
+        "instrumentId": "ASML.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.415111800Z"
+      },
+      {
+        "instrumentId": "SAP.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.417110500Z"
+      },
+      {
+        "instrumentId": "AAPL.O",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.417110500Z"
+      },
+      {
+        "instrumentId": "MSFT.O",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.417110500Z"
+      },
+      {
+        "instrumentId": "NVDA.O",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.417110500Z"
+      },
+      {
+        "instrumentId": "SU.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "SIE.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "SU.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "SAF.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "AIR.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "DG.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "BA.L",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "TTE.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "TTE.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.425272900Z"
+      },
+      {
+        "instrumentId": "ENI.MI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "SHEL.L",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "BP.L",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "EQNR.OL",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "REP.MC",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "GALP.LS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "OMV.VI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "NESTE.HE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "LKOH.MM",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "GAZP.MM",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "XOM.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "CVX.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.426271900Z"
+      },
+      {
+        "instrumentId": "ALV.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "ALV.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "SAN.MC",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "UCG.MI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "MUV2.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "BNP.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "CS.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "INGA.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "ISP.MI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "DB1.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "JPM.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "V.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "MA.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "RY.TO",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "INGA.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "ALV.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "SAN.MC",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "UCG.MI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "MUV2.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "BNP.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "CS.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "INGA.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "ISP.MI",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "DB1.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "JPM.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "V.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "MA.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "RY.TO",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.427272300Z"
+      },
+      {
+        "instrumentId": "OR.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.428272400Z"
+      },
+      {
+        "instrumentId": "OR.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.428272400Z"
+      },
+      {
+        "instrumentId": "ABI.BR",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.428272400Z"
+      },
+      {
+        "instrumentId": "AD.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.428272400Z"
+      },
+      {
+        "instrumentId": "NESN.SW",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.428272400Z"
+      },
+      {
+        "instrumentId": "BATS.L",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.428272400Z"
+      },
+      {
+        "instrumentId": "PG.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.432271700Z"
+      },
+      {
+        "instrumentId": "KO.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.432271700Z"
+      },
+      {
+        "instrumentId": "WMT.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.432271700Z"
+      },
+      {
+        "instrumentId": "SAN.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.433272Z"
+      },
+      {
+        "instrumentId": "SAN.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.433272Z"
+      },
+      {
+        "instrumentId": "BAYN.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.433272Z"
+      },
+      {
+        "instrumentId": "AZN.L",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.433272Z"
+      },
+      {
+        "instrumentId": "UNH.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.433272Z"
+      },
+      {
+        "instrumentId": "JNJ.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.433272Z"
+      },
+      {
+        "instrumentId": "LLY.N",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.433272Z"
+      },
+      {
+        "instrumentId": "NOVO-B.CO",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.433272Z"
+      },
+      {
+        "instrumentId": "ROG.SW",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.433272Z"
+      }
+    ]
+  },
+  {
+    "layer": "TECHNICALS",
+    "sources": [
+      {
+        "instrumentId": "ASML.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.354792400Z"
+      },
+      {
+        "instrumentId": "MC.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.351793300Z"
+      },
+      {
+        "instrumentId": "IBE.MC",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.356792700Z"
+      },
+      {
+        "instrumentId": "SAP.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.355792900Z"
+      },
+      {
+        "instrumentId": "SU.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.355792900Z"
+      },
+      {
+        "instrumentId": "TTE.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.354792400Z"
+      },
+      {
+        "instrumentId": "ALV.DE",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.356792700Z"
+      },
+      {
+        "instrumentId": "INGA.AS",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.358793Z"
+      },
+      {
+        "instrumentId": "OR.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.357792800Z"
+      },
+      {
+        "instrumentId": "SAN.PA",
+        "provider": "demo",
+        "freshness": "DEMO",
+        "asOf": "2026-11-02T00:26:03.356792700Z"
+      }
+    ]
+  }
+]

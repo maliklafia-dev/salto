@@ -1,0 +1,29 @@
+<div class="bars">
+  @for (item of items; track $index) {
+    <div
+      class="bar-row"
+      [class.clickable]="!!item.onSelect"
+      [class.selected]="item.selected"
+      [attr.role]="item.onSelect ? 'button' : null"
+      [attr.tabindex]="item.onSelect ? 0 : null"
+      (click)="item.onSelect?.()"
+      (keydown)="key($event, item)"
+    >
+      <div class="bar-label" [title]="item.label">
+        {{ item.label }}
+        @if (item.sub) {
+          <small> · {{ item.sub }}</small>
+        }
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" [class.alt]="item.alt" [style.width.%]="width(item.value)"></div>
+      </div>
+      <div class="bar-value">
+        {{ pct(item.value) }}
+        @if (item.note) {
+          <div class="small muted">{{ item.note }}</div>
+        }
+      </div>
+    </div>
+  }
+</div>

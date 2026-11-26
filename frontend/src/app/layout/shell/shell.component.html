@@ -1,0 +1,113 @@
+<a class="skip-link" href="#main" [inert]="overlay()" (click)="focusMain($event)"
+  >Aller au contenu</a
+>
+<div
+  class="shell"
+  [class.assistant-hidden]="!preferences.value().assistant.visible"
+  [class.assistant-collapsed]="preferences.value().assistant.collapsed"
+  [style.--assistant-width]="preferences.value().assistant.width + 'px'"
+>
+  <header class="topbar" [inert]="overlay()">
+    <div class="brand">
+      <img class="brand-logo brand-logo-full" src="/brand/logo_salto_texte.png" alt="SALTO" /><img
+        class="brand-logo brand-logo-mark"
+        src="/brand/logo_salto.png"
+        alt="SALTO"
+      />
+      <div class="brand-sub">What-if · Look-through · Conformité</div>
+    </div>
+    <div class="fund-switch">
+      <label for="fund">Fonds</label
+      ><select id="fund" [value]="store.fundId()" (change)="select($event)">
+        @for (fund of store.funds(); track fund.id) {
+          <option [value]="fund.id">{{ fund.name }}</option>
+        }
+      </select>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="topbar-actions">
+      <span
+        id="llm-status"
+        class="badge"
+        [class.ok]="store.llmEnabled()"
+        [class.neutral]="!store.llmEnabled()"
+        >{{
+          ready() ? (store.llmEnabled() ? 'Claude connecté' : 'Mode actions directes') : '…'
+        }}</span
+      ><button
+        class="btn btn-icon btn-ghost"
+        id="theme-toggle"
+        type="button"
+        aria-label="Changer de thème clair ou sombre"
+        [attr.data-theme]="dark() ? 'dark' : 'light'"
+        (click)="toggleTheme()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            [attr.d]="
+              dark()
+                ? 'M12 3v2M12 19v2M3 12h2M19 12h2M5 5l2 2M17 17l2 2'
+                : 'M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z'
+            "
+          />
+          @if (dark()) {
+            <circle cx="12" cy="12" r="4" />
+          }
+        </svg></button
+      ><button
+        class="btn"
+        id="commands-toggle"
+        type="button"
+        aria-keyshortcuts="Control+k Meta+k"
+        (click)="palette?.open()"
+      >
+        Commandes rapides <span class="key-hint">Ctrl K</span></button
+      ><button
+        class="btn chat-toggle"
+        id="chat-toggle"
+        type="button"
+        [attr.aria-expanded]="preferences.value().assistant.visible"
+        aria-controls="copilot"
+        (click)="toggleAssistant()"
+      >
+        Copilote
+      </button>
+    </div>
+  </header>
+  <nav class="nav" id="nav" aria-label="Vues" [inert]="overlay()">
+    @for (route of routes; track route.path) {
+      <a
+        [routerLink]="'/' + route.path"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [attr.data-view]="route.path"
+        ><svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="route.icon" /></svg
+        >{{ route.title }}</a
+      >
+    }
+    <div class="nav-footer">
+      Portefeuilles de démonstration. Sources de marché indiquées dans chaque panneau. Aucun ordre
+      réel n'est envoyé.
+    </div>
+  </nav>
+  <main id="main" tabindex="0" aria-label="Contenu principal" [inert]="overlay()">
+    @if (error()) {
+      <div class="banner error" role="alert">{{ error() }}</div>
+    } @else if (ready()) {
+      <router-outlet />
+    } @else {
+      <div class="loading" role="status">Chargement…</div>
+    }
+  </main>
+  <aside
+    salto-assistant
+    class="copilot"
+    id="copilot"
+    aria-label="Copilote"
+    [hidden]="!preferences.value().assistant.visible"
+    [class.collapsed]="preferences.value().assistant.collapsed"
+    [attr.role]="overlay() ? 'dialog' : null"
+    [attr.aria-modal]="overlay() ? 'true' : null"
+  ></aside>
+</div>
+<salto-command-palette (run)="run($event)" />

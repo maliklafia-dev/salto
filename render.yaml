@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: salto-demo
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/copilot/status
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: SERVER_ADDRESS
+        value: 0.0.0.0
+      - key: MARKET_LIVE_ENABLED
+        value: "false"
+      - key: SPRING_AI_MCP_SERVER_ENABLED
+        value: "false"
+      - key: AUDIT_URL
+        value: "jdbc:h2:mem:salto-demo;DB_CLOSE_DELAY=-1"
+      - key: ANTHROPIC_API_KEY
+        value: not-configured

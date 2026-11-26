@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!backend/
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/angular.json
+!frontend/tsconfig.json
+!frontend/tsconfig.app.json
+!frontend/src/
+!frontend/src/**
+!frontend/public/
+!frontend/public/**
+**/.env*

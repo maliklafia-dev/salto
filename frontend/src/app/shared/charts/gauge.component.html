@@ -1,0 +1,24 @@
+<div class="gauge">
+  <svg
+    viewBox="0 0 120 66"
+    role="img"
+    [attr.aria-label]="
+      data.label +
+      ' : ' +
+      decimal2(data.current) +
+      ' ' +
+      unitLabel(data.unit) +
+      ' pour une limite de ' +
+      decimal2(data.limit)
+    "
+  >
+    <path class="gauge-track" [attr.d]="arc(1)" />
+    @if (ratio > 0) {
+      <path [attr.class]="'gauge-fill ' + status.css" [attr.d]="arc(ratio)" />
+    }
+    <text class="gauge-value" x="60" y="58">{{ decimal2(data.current) }}</text>
+  </svg>
+  <div class="gauge-label">{{ data.label }}</div>
+  <div class="gauge-limit">limite {{ decimal2(data.limit) }} {{ unitLabel(data.unit) }}</div>
+  <span [class]="'badge ' + status.badge">{{ status.text }}</span>
+</div>

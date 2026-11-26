@@ -1,0 +1,138 @@
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Second avis · {{ signals[opinion.signal] || opinion.signal }}</h2>
+      <div class="card-sub">Aide à la décision · la conformité du mandat reste indépendante.</div>
+    </div>
+    <span class="badge neutral">{{ decimal2(opinion.overallScore) }} / 100</span>
+  </div>
+  @if (!valid) {
+    <div class="banner warn" role="status">
+      Avis obsolète : le scénario ou ses paramètres ont changé. Demandez un nouvel avis avant une
+      nouvelle décision.
+    </div>
+  }
+  <p>
+    Conformité réelle : {{ opinion.complianceStatus
+    }}{{ opinion.divergence ? ' · Divergence constatée.' : ' · Pas de divergence à journaliser.' }}
+  </p>
+  <div class="opinion-layers">
+    @for (layer of opinion.layers; track layer.layer) {
+      <section class="opinion-layer">
+        <h3 class="card-title">{{ layerNames[layer.layer] || layer.layer }}</h3>
+        <div class="row">
+          <strong>{{ decimal2(layer.rawScore) }} / 100</strong
+          ><span class="badge neutral">{{ layer.dataQuality }}</span>
+        </div>
+        <p class="small">
+          Poids {{ pct(layer.weight) }} · contribution
+          {{ decimal2(layer.weightedContribution) }} points
+        </p>
+        <p class="small">{{ layer.summary }}</p>
+        <details>
+          <summary>Sources et mesures ({{ layer.sources?.length || 0 }} sources)</summary>
+          <ul class="provenance-list">
+            @for (source of layer.sources || []; track $index) {
+              <li>
+                {{ source.instrumentId }} · {{ source.provider }} · {{ source.freshness }} ·
+                {{ dateTime(source.asOf) }}
+              </li>
+            }
+          </ul>
+          @if (metrics(layer.metrics).length) {
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th scope="col">Mesure</th>
+                    <th scope="col" class="num">Valeur calculée</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (metric of metrics(layer.metrics); track metric[0]) {
+                    <tr>
+                      <td>{{ metric[0] }}</td>
+                      <td class="num">{{ decimal2(metric[1]) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </details>
+      </section>
+    }
+  </div>
+  <p>{{ opinion.rationale }}</p>
+  <div class="msg-trace">
+    {{ opinion.trace?.mode || '' }} · {{ opinion.trace?.modelCalls ?? 0 }} appel(s) modèle ·
+    {{ opinion.trace?.outcome || 'indisponible' }} · {{ opinion.trace?.elapsedMillis ?? 0 }} ms
+  </div>
+  <p class="small muted">
+    Tokens entrée/sortie : {{ tokens(opinion.trace?.inputTokens) }} /
+    {{ tokens(opinion.trace?.outputTokens) }}. Vérification :
+    {{ opinion.verification?.performed ? 'effectuée' : 'non effectuée' }}.
+  </p>
+  @if (opinion.verification?.flags?.length) {
+    <ul class="provenance-list">
+      @for (flag of opinion.verification.flags; track $index) {
+        <li>{{ flag }}</li>
+      }
+    </ul>
+  }
+  <details>
+    <summary>Traçabilité de l’avis</summary>
+    <p class="small">
+      Évaluation : {{ dateTime(opinion.evaluatedAt) }} · Modèle : {{ opinion.modelId }} · Consigne :
+      {{ opinion.promptVersion }}
+    </p>
+    <p class="small provenance-list">
+      Référence : {{ opinion.opinionId }} · Empreinte : {{ opinion.inputHash }}
+    </p>
+  </details>
+  @if (opinion.divergence) {
+    <form class="grid" #decisionForm="ngForm" (ngSubmit)="decisionForm.valid && submit()">
+      <h3 class="card-title">Décision en cas de divergence</h3>
+      <p class="small muted">
+        L’identité du gérant est déclarative dans cette démonstration. Cette décision journalisée ne
+        transmet aucun ordre et ne change pas la conformité.
+      </p>
+      <div class="field">
+        <label for="opinion-manager">Identifiant du gérant</label>
+        <input
+          id="opinion-manager"
+          type="text"
+          name="manager"
+          maxlength="64"
+          required
+          autocomplete="off"
+          [(ngModel)]="manager"
+        />
+      </div>
+      <div class="field">
+        <label for="opinion-decision">Décision</label>
+        <select id="opinion-decision" name="decision" required [(ngModel)]="decision">
+          <option value="">Choisir explicitement…</option>
+          <option value="PROCEED">Poursuivre la préparation</option>
+          <option value="ABANDON">Abandonner ce scénario</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="opinion-reason">Justification</label>
+        <textarea
+          id="opinion-reason"
+          name="reason"
+          maxlength="400"
+          rows="3"
+          required
+          [(ngModel)]="reason"
+        ></textarea>
+      </div>
+      <div role="alert">{{ error }}</div>
+      <div role="status">{{ feedback }}</div>
+      <button class="btn btn-primary" type="submit" [disabled]="!valid || pending || recorded">
+        Enregistrer la décision
+      </button>
+    </form>
+  }
+</section>

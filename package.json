@@ -1,0 +1,14 @@
+{
+  "name": "salto",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix frontend ci",
+    "build": "python tools/project.py build",
+    "start": "python tools/project.py start",
+    "dev": "npm --prefix frontend start",
+    "test": "python tools/project.py verify",
+    "test:browser": "npm --prefix frontend run test:browser",
+    "test:architecture": "node --test tools/tests/frontend-architecture.test.mjs"
+  }
+}

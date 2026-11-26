@@ -1,0 +1,30 @@
+<div class="bars">
+  @for (item of items; track $index) {
+    <div class="diverge-row">
+      <div class="bar-label">{{ item.label }}</div>
+      <div class="diverge-track">
+        @if (item.ghost != null) {
+          <div
+            class="diverge-bar ghost"
+            [style.width.%]="width(item.ghost)"
+            [style.left.%]="item.ghost >= 0 ? 50 : null"
+            [style.right.%]="item.ghost < 0 ? 50 : null"
+          ></div>
+        }
+        <div
+          class="diverge-bar"
+          [class.pos]="item.value >= 0"
+          [class.neg]="item.value < 0"
+          [style.width.%]="width(item.value)"
+          [style.left.%]="item.value >= 0 ? 50 : null"
+          [style.right.%]="item.value < 0 ? 50 : null"
+        ></div>
+        @if (band != null) {
+          <div class="band-line" [style.left.%]="50 - width(band)"></div>
+          <div class="band-line" [style.left.%]="50 + width(band)"></div>
+        }
+      </div>
+      <div class="bar-value" [title]="item.note || ''">{{ signedPt(item.value) }}</div>
+    </div>
+  }
+</div>

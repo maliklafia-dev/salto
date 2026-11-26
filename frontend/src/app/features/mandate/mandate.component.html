@@ -1,0 +1,80 @@
+@if (error()) {
+  <div class="banner error" role="alert">⚠ {{ error() }}</div>
+} @else if (mandate(); as data) {
+  <div class="view">
+    <div class="view-head">
+      <div>
+        <h1>Mandat et bac à sable</h1>
+        <p>
+          {{ data.name }}. Déplacez une limite pour voir ce que dirait un mandat plus strict ou plus
+          souple. C'est hypothétique : le mandat réel et les brouillons d'ordres ne changent jamais.
+        </p>
+      </div>
+    </div>
+    <salto-sandbox-banner />
+    @for (rule of data.rules; track rule.code) {
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">{{ ruleLabel(rule.code, rule.code) }}</h2>
+            <div class="card-sub">{{ rule.description }}</div>
+          </div>
+        </div>
+        @if (rule.parameters.length === 0) {
+          <div class="small muted">Cette règle n'a pas de limite modifiable.</div>
+        }
+        @for (parameter of rule.parameters; track parameter.key) {
+          <div class="param" [class.changed]="value(parameter) !== +parameter.value">
+            <div>
+              <div class="param-name">{{ parameterLabel(parameter.key, parameter.label) }}</div>
+              <div class="small muted">
+                Mandat réel : {{ decimal2(+parameter.value) }} {{ unitLabel(parameter.unit) }} ·
+                plage {{ parameter.min }} à {{ parameter.max }}
+              </div>
+              @if (invalid().has(parameter.key)) {
+                <div class="small" role="alert">Respectez la plage indiquée pour cette limite.</div>
+              }
+            </div>
+            <input
+              type="range"
+              [id]="'slider-' + parameter.key"
+              [min]="parameter.min"
+              [max]="parameter.max"
+              [step]="parameter.step"
+              [attr.aria-label]="parameterLabel(parameter.key, parameter.label)"
+              [ngModel]="value(parameter)"
+              (ngModelChange)="change(parameter, $event)"
+            />
+            <input
+              type="number"
+              [min]="parameter.min"
+              [max]="parameter.max"
+              [step]="parameter.step"
+              [attr.aria-label]="parameterLabel(parameter.key, parameter.label) + ' (valeur)'"
+              [attr.aria-invalid]="invalid().has(parameter.key)"
+              [ngModel]="value(parameter)"
+              (ngModelChange)="change(parameter, $event)"
+            />
+          </div>
+        }
+      </section>
+    }
+    <div class="row">
+      <button class="btn btn-primary" type="button" [disabled]="!canApply()" (click)="apply()">
+        Appliquer au bac à sable</button
+      ><button class="btn" type="button" (click)="reset()">Revenir au mandat réel</button>
+    </div>
+    @if (notice()) {
+      <div role="status">{{ notice() }}</div>
+    }
+    <div class="small muted" role="status">{{ previewStatus() }}</div>
+    @if (previewError()) {
+      <div class="banner error" role="alert">⚠ {{ previewError() }}</div>
+    }
+    @if (preview(); as result) {
+      <salto-widget type="cockpit" [data]="result" [inView]="true" />
+    }
+  </div>
+} @else {
+  <div class="loading" role="status">Chargement…</div>
+}

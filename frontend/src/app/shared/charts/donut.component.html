@@ -1,0 +1,30 @@
+<div class="donut-wrap">
+  <svg class="donut" viewBox="0 0 140 140" role="img" [attr.aria-label]="description">
+    <circle cx="70" cy="70" r="54" stroke="var(--surface-2)" />
+    @for (item of items; track $index) {
+      <circle
+        [attr.class]="'seg-' + ($index % 8)"
+        cx="70"
+        cy="70"
+        r="54"
+        [attr.stroke-dasharray]="dash(item.value)"
+        [attr.stroke-dashoffset]="offset($index)"
+        transform="rotate(-90 70 70)"
+      />
+    }
+    @if (center) {
+      <text class="center" x="70" y="72">{{ center }}</text>
+    }
+    @if (centerSub) {
+      <text class="center-sub" x="70" y="86">{{ centerSub }}</text>
+    }
+  </svg>
+  <ul class="donut-legend">
+    @for (item of items; track $index) {
+      <li>
+        <span [class]="'dot dot-' + ($index % 8)"></span><span class="grow">{{ item.label }}</span
+        ><b>{{ pct(item.value, 1) }}</b>
+      </li>
+    }
+  </ul>
+</div>

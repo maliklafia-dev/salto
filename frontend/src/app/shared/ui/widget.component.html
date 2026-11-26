@@ -1,0 +1,368 @@
+@if (data) {
+  @if (type === 'error') {
+    <div class="banner error" role="alert">⚠ {{ data.error }}</div>
+  } @else {
+    <div class="widget" [class.in-view]="inView">
+      <div class="widget-head">
+        <div>
+          <div class="widget-title">{{ title }}</div>
+          <div class="widget-sub">{{ subtitle }}</div>
+        </div>
+        @if (type === 'compliance') {
+          <ng-container
+            [ngTemplateOutlet]="verdict"
+            [ngTemplateOutletContext]="{ $implicit: data.status }"
+          />
+        } @else {
+          <span class="badge neutral">{{ capability }}</span>
+        }
+      </div>
+      @switch (type) {
+        @case ('exposure') {
+          <div class="grid fit">
+            <ng-container
+              [ngTemplateOutlet]="kpi"
+              [ngTemplateOutletContext]="{ title: 'Total', value: pct(data.totalPct) }"
+            /><ng-container
+              [ngTemplateOutlet]="kpi"
+              [ngTemplateOutletContext]="{ title: 'En direct', value: pct(data.directPct) }"
+            /><ng-container
+              [ngTemplateOutlet]="kpi"
+              [ngTemplateOutletContext]="{ title: 'Via fonds', value: pct(data.lookThroughPct) }"
+            />
+          </div>
+          <salto-bar-list [items]="bars" />
+        }
+        @case ('breakdown') {
+          <salto-bar-list [items]="bars" />
+        }
+        @case ('overview') {
+          <div class="grid fit">
+            <ng-container
+              [ngTemplateOutlet]="kpi"
+              [ngTemplateOutletContext]="{ title: 'Encours', value: millions(data.aumEur) }"
+            /><ng-container
+              [ngTemplateOutlet]="kpi"
+              [ngTemplateOutletContext]="{ title: 'Cash', value: pct(data.cashWeightPct) }"
+            /><ng-container
+              [ngTemplateOutlet]="kpi"
+              [ngTemplateOutletContext]="{
+                title: 'Tracking error',
+                value: pct(data.trackingErrorPct),
+              }"
+            /><ng-container
+              [ngTemplateOutlet]="kpi"
+              [ngTemplateOutletContext]="{ title: 'Active share', value: pct(data.activeSharePct) }"
+            />
+          </div>
+          <salto-bar-list [items]="bars" />
+        }
+        @case ('simulation') {
+          <div class="grid">
+            <ng-container
+              [ngTemplateOutlet]="orders"
+              [ngTemplateOutletContext]="{ $implicit: data.orders }"
+            />
+            <div class="grid fit">
+              <ng-container
+                [ngTemplateOutlet]="kpi"
+                [ngTemplateOutletContext]="{
+                  title: 'Tracking error ex-ante',
+                  value: pct(data.trackingErrorAfterPct),
+                  delta: data.trackingErrorAfterPct - data.trackingErrorBeforePct,
+                }"
+              /><ng-container
+                [ngTemplateOutlet]="kpi"
+                [ngTemplateOutletContext]="{
+                  title: 'Active share',
+                  value: pct(data.activeShareAfterPct),
+                  delta: data.activeShareAfterPct - data.activeShareBeforePct,
+                }"
+              /><ng-container
+                [ngTemplateOutlet]="kpi"
+                [ngTemplateOutletContext]="{
+                  title: 'Cash après',
+                  value: millions(data.cashAfterEur),
+                }"
+              />
+            </div>
+            <div>
+              <h3 class="card-title">Écart actif par ligne (après)</h3>
+              <salto-diverging-bars [items]="drift" />
+              <div class="legend">Surpondération après · Sous-pondération après · Écart avant</div>
+            </div>
+          </div>
+        }
+        @case ('compliance') {
+          <ng-container
+            [ngTemplateOutlet]="rules"
+            [ngTemplateOutletContext]="{ $implicit: data.rules }"
+          />
+        }
+        @case ('cockpit') {
+          <div class="grid">
+            <div class="grid fit">
+              @for (g of data.gauges; track g.code) {
+                <salto-gauge
+                  [data]="{
+                    label: gaugeLabel(g.code, g.label),
+                    current: g.current,
+                    limit: g.limit,
+                    unit: g.unit,
+                    status: g.status,
+                  }"
+                />
+              }
+            </div>
+            <div>
+              <h3 class="card-title">Marge restante par émetteur</h3>
+              <salto-bar-list [items]="issuerBars" [max]="issuerMax" />
+              <div class="small muted">
+                Limite par émetteur : {{ pct(data.issuers[0]?.limitPct ?? 0, 1) }} de l'actif
+                (look-through).
+              </div>
+            </div>
+            <div>
+              <h3 class="card-title">Écarts sectoriels vs benchmark</h3>
+              <salto-diverging-bars [items]="sectorBars" [band]="data.sectorBandPct" />
+              <div class="small muted">
+                Pointillés : bande autorisée ±{{ pct(data.sectorBandPct, 1) }}.
+              </div>
+            </div>
+          </div>
+        }
+        @case ('capacity') {
+          <div class="grid">
+            <div>
+              <span [class]="'badge ' + capacityStatus.css">{{ capacityStatus.text }}</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th scope="col">Sens</th>
+                    <th scope="col">Instrument</th>
+                    <th scope="col">Demandé</th>
+                    <th scope="col">Maximum conforme</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (o of data.requestedOrders; track $index) {
+                    <tr>
+                      <td>
+                        <ng-container
+                          [ngTemplateOutlet]="side"
+                          [ngTemplateOutletContext]="{ $implicit: o.side }"
+                        />
+                      </td>
+                      <td>{{ o.name }}</td>
+                      <td class="num">{{ eur(o.amountEur) }}</td>
+                      <td class="num">{{ eur(maximum(o)) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            @if (violations.length) {
+              <h3 class="card-title">Règles violées au montant demandé</h3>
+              <ng-container
+                [ngTemplateOutlet]="rules"
+                [ngTemplateOutletContext]="{ $implicit: violations }"
+              />
+            }
+            <div class="small muted">
+              Recherche : {{ data.evaluations }} évaluations de conformité, arrondi à 1 000 €.
+            </div>
+          </div>
+        }
+        @case ('scenarios') {
+          <div class="table-wrap">
+            <table class="data compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Indicateur</th>
+                  @for (col of columns; track $index) {
+                    <th scope="col">{{ $index === 0 ? 'Actuel' : col.name }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Verdict mandat</th>
+                  @for (col of columns; track $index) {
+                    <td>
+                      @if (col.failure) {
+                        <span class="badge bad">Non exécutable</span>
+                      } @else {
+                        <ng-container
+                          [ngTemplateOutlet]="verdict"
+                          [ngTemplateOutletContext]="{ $implicit: col.status }"
+                        />
+                      }
+                    </td>
+                  }
+                </tr>
+                @for (metric of metrics; track metric.key) {
+                  <tr>
+                    <th scope="row">{{ metric.title }}</th>
+                    @for (col of columns; track $index) {
+                      <td class="num" [class.best]="metric.best && best(col, metric.key, $index)">
+                        {{ col.failure ? '–' : metric.format(col[metric.key]) }}
+                        @if (metric.best && best(col, metric.key, $index)) {
+                          <span class="visually-hidden"> (le plus bas)</span>
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
+                <tr>
+                  <th scope="row">Plus gros émetteur</th>
+                  @for (col of columns; track $index) {
+                    <td>
+                      {{
+                        col.failure ? '–' : col.largestIssuer + ' · ' + pct(col.largestIssuerPct)
+                      }}
+                    </td>
+                  }
+                </tr>
+                <tr>
+                  <th scope="row">Ordres</th>
+                  @for (col of columns; track $index) {
+                    <td>
+                      @if ($index === 0) {
+                        Portefeuille actuel
+                      } @else if (col.failure) {
+                        <span class="small">{{ col.failure }}</span>
+                      } @else {
+                        @for (o of col.orders; track $index) {
+                          <div class="small">
+                            <ng-container
+                              [ngTemplateOutlet]="side"
+                              [ngTemplateOutletContext]="{ $implicit: o.side }"
+                            />
+                            {{ o.name }} {{ millions(o.amountEur) }}
+                          </div>
+                        }
+                      }
+                    </td>
+                  }
+                </tr>
+                <tr>
+                  <th scope="row">Règles violées</th>
+                  @for (col of columns; track $index) {
+                    <td class="small">
+                      @for (rule of col.violations || []; track $index) {
+                        <div>✕ {{ rule.description }}</div>
+                      }
+                    </td>
+                  }
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="small muted">
+            En vert : la meilleure valeur parmi les scénarios (tracking error, carbone et rotation
+            les plus bas).
+          </div>
+        }
+        @case ('orderDraft') {
+          <div class="grid">
+            <div class="table-wrap">
+              <table class="data">
+                <thead>
+                  <tr>
+                    <th scope="col">Sens</th>
+                    <th scope="col">Instrument</th>
+                    <th scope="col">Quantité</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Montant estimé</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (line of data.lines; track $index) {
+                    <tr>
+                      <td>
+                        <ng-container
+                          [ngTemplateOutlet]="side"
+                          [ngTemplateOutletContext]="{ $implicit: line.side }"
+                        />
+                      </td>
+                      <td>{{ line.name }} ({{ line.ticker }})</td>
+                      <td class="num">{{ number(line.quantity) }}</td>
+                      <td>
+                        {{ line.orderType }}
+                        @if (line.limitPriceEur) {
+                          &#64; {{ decimal2(line.limitPriceEur) }} €
+                        }
+                      </td>
+                      <td class="num">{{ eur(line.estimatedAmountEur) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            @if (showJson) {
+              <pre class="journal-detail">{{ data | json }}</pre>
+            }
+            <div class="row">
+              <button class="btn btn-primary" type="button" (click)="transmit()">
+                Transmettre à la table</button
+              ><button class="btn" type="button" (click)="showJson = !showJson">
+                Voir le JSON
+              </button>
+            </div>
+            <div role="status">{{ notice }}</div>
+          </div>
+        }
+      }
+    </div>
+  }
+}
+<ng-template #kpi let-title="title" let-value="value" let-delta="delta"
+  ><div class="kpi">
+    <div class="kpi-label">{{ title }}</div>
+    <div class="kpi-value">{{ value }}</div>
+    @if (delta != null && delta !== 0) {
+      <div class="kpi-delta" [class.worse]="delta > 0" [class.better]="delta < 0">
+        {{ delta > 0 ? '▲' : '▼' }} {{ signedPt(delta) }} vs avant
+      </div>
+    }
+  </div></ng-template
+>
+<ng-template #side let-value
+  ><span [class]="'side-' + value">{{ value === 'BUY' ? 'Achat' : 'Vente' }}</span></ng-template
+>
+<ng-template #orders let-values
+  ><div class="chips">
+    @for (o of values; track $index) {
+      <span class="chip"
+        ><ng-container
+          [ngTemplateOutlet]="side"
+          [ngTemplateOutletContext]="{ $implicit: o.side }"
+        />
+        {{ o.name }} · {{ millions(o.amountEur) }}</span
+      >
+    }
+  </div></ng-template
+>
+<ng-template #verdict let-status
+  ><span class="badge" [class.ok]="status === 'APPROVED'" [class.bad]="status !== 'APPROVED'">{{
+    status === 'APPROVED' ? '✓ Approuvé' : '✕ Rejeté'
+  }}</span></ng-template
+>
+<ng-template #rules let-values
+  ><ul class="rules">
+    @for (rule of values; track $index) {
+      <li class="rule" [class.ok]="rule.passed" [class.ko]="!rule.passed">
+        <span class="rule-icon" aria-hidden="true">{{ rule.passed ? '✓' : '✕' }}</span>
+        <div>
+          <div class="rule-desc">
+            <span class="visually-hidden">{{ rule.passed ? 'Respectée : ' : 'Violée : ' }}</span
+            >{{ rule.description }}
+          </div>
+          <div class="rule-just">{{ rule.justification }}</div>
+        </div>
+      </li>
+    }
+  </ul></ng-template
+>

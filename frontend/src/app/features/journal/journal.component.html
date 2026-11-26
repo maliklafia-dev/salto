@@ -1,0 +1,136 @@
+<div class="view">
+  <div class="view-head">
+    <div>
+      <h1>Journal d'audit</h1>
+      <p>
+        Chaque simulation, contrôle, recherche de taille, comparaison et brouillon est enregistré
+        avec son verdict. Les entrées sont chaînées par empreinte : toute modification est détectée.
+      </p>
+      <p>
+        Sur une instance de démonstration partagée, utilisez uniquement des données fictives. Les
+        entrées du journal sont visibles par les autres visiteurs.
+      </p>
+    </div>
+  </div>
+  <section class="card">
+    <div class="grid cols-3">
+      <div class="field">
+        <label for="journal-fund">Fonds</label
+        ><select id="journal-fund" [(ngModel)]="fund" (ngModelChange)="load()">
+          <option value="">Tous les fonds</option>
+          @for (item of store.funds(); track item.id) {
+            <option [value]="item.id">{{ item.name }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="journal-action">Action</label
+        ><select id="journal-action" [(ngModel)]="action" (ngModelChange)="load()">
+          <option value="">Toutes les actions</option>
+          @for (item of actionOptions; track item[0]) {
+            <option [value]="item[0]">{{ item[1] }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="journal-limit">Taille de page</label
+        ><select id="journal-limit" [(ngModel)]="limit" (ngModelChange)="load()">
+          @for (value of limits; track value) {
+            <option [value]="value">{{ value }} lignes</option>
+          }
+        </select>
+      </div>
+    </div>
+    <div class="row journal-actions">
+      <button class="btn" type="button" (click)="load()">Actualiser</button>
+      <div class="row">
+        <a class="btn" [href]="exportUrl('csv')" download>Exporter en CSV</a
+        ><a class="btn" [href]="exportUrl('json')" download>Exporter en JSON</a>
+      </div>
+    </div>
+  </section>
+  <section class="card">
+    <div aria-live="polite">
+      @if (loading()) {
+        <div class="loading" role="status">Chargement…</div>
+      }
+      @if (error()) {
+        <div class="banner error" role="alert">⚠ {{ error() }}</div>
+      }
+      @if (data(); as journal) {
+        <div class="row journal-integrity">
+          <span
+            class="badge"
+            [class.ok]="journal.integrity.valid"
+            [class.bad]="!journal.integrity.valid"
+            >{{
+              journal.integrity.valid
+                ? '✓ Chaîne intègre (' + journal.integrity.checked + ' entrées)'
+                : '✕ Chaîne rompue à l’entrée ' + (journal.integrity.brokenAt + 1)
+            }}</span
+          >
+          <span class="badge neutral">{{
+            journal.status.enabled ? 'Stockage : ' + journal.status.storage : 'Journal désactivé'
+          }}</span>
+          @if (journal.status.storage === 'memory' && journal.status.enabled) {
+            <span class="badge warn">En mémoire : perdu à l'arrêt</span>
+          }
+        </div>
+        @if (!journal.entries.length) {
+          <div class="empty">
+            Aucune entrée pour l'instant. Lancez une simulation ou un contrôle pour alimenter le
+            journal.
+          </div>
+        } @else {
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Fonds</th>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">Mandat</th>
+                  <th scope="col">Résumé</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (entry of journal.entries; track $index) {
+                  <tr>
+                    <td>{{ dateTime(entry.at) }}</td>
+                    <td>{{ actions[entry.action] || entry.action }}</td>
+                    <td>{{ entry.portfolioId }}</td>
+                    <td>
+                      <span [class]="'badge ' + verdictClass(entry.verdict)">{{
+                        entry.verdict
+                      }}</span>
+                    </td>
+                    <td>
+                      @if (entry.sandbox) {
+                        <span class="badge sandbox">Bac à sable</span>
+                      } @else {
+                        Réel
+                      }
+                    </td>
+                    <td>
+                      <div class="journal-row">
+                        {{ entry.summary }}
+                        @if (entry.detail) {
+                          <details>
+                            <summary>Détail</summary>
+                            <div class="journal-detail">{{ entry.detail }}</div>
+                            <div class="hash">Empreinte {{ entry.hash.slice(0, 16) }}…</div>
+                          </details>
+                        }
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      }
+    </div>
+  </section>
+</div>

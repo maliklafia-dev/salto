@@ -1,0 +1,36 @@
+@for (block of blocks; track $index) {
+  @if (block.kind === 'list') {
+    <ul>
+      @for (line of block.lines; track $index) {
+        <li>
+          <ng-container
+            [ngTemplateOutlet]="inline"
+            [ngTemplateOutletContext]="{ $implicit: line }"
+          />
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>
+      <ng-container
+        [ngTemplateOutlet]="inline"
+        [ngTemplateOutletContext]="{ $implicit: block.lines[0] }"
+      />
+    </p>
+  }
+}
+<ng-template #inline let-parts>
+  @for (part of parts; track $index) {
+    @switch (part.kind) {
+      @case ('strong') {
+        <strong>{{ part.text }}</strong>
+      }
+      @case ('code') {
+        <code>{{ part.text }}</code>
+      }
+      @default {
+        {{ part.text }}
+      }
+    }
+  }
+</ng-template>

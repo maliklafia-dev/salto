@@ -1,0 +1,158 @@
+@if (error()) {
+  <div class="banner error" role="alert">⚠ {{ error() }}</div>
+} @else if (overview(); as data) {
+  <div class="view">
+    <div class="view-head">
+      <div>
+        <h1>{{ data.name }}</h1>
+        <p>Benchmark {{ data.benchmark }} · {{ data.mandate }}</p>
+      </div>
+    </div>
+    <div class="grid cols-4">
+      <div class="kpi">
+        <div class="kpi-label">Encours</div>
+        <div class="kpi-value">{{ millions(data.aumEur) }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cash</div>
+        <div class="kpi-value">{{ pct(data.cashWeightPct) }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Tracking error ex-ante</div>
+        <div class="kpi-value">{{ pct(data.trackingErrorPct) }}</div>
+        <div class="kpi-hint">écart de risque vs benchmark</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Active share</div>
+        <div class="kpi-value">{{ pct(data.activeSharePct) }}</div>
+        <div class="kpi-hint">part du portefeuille qui diffère du benchmark</div>
+      </div>
+    </div>
+    <div class="grid cols-2">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Répartition sectorielle</h2>
+            <div class="card-sub">Poids look-through, en % de l'actif</div>
+          </div>
+        </div>
+        <salto-donut [items]="sectors()" [center]="sectorCount()" centerSub="secteurs" />
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Portefeuille vs benchmark</h2>
+            <div class="card-sub">Dix secteurs les plus présents</div>
+          </div>
+        </div>
+        <salto-paired-bars [items]="pairedSectors()" />
+        <div class="legend">
+          <span><i class="series-a"></i>Portefeuille (look-through)</span
+          ><span><i class="series-b"></i>Benchmark</span>
+        </div>
+      </section>
+    </div>
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Explorateur d'exposition</h2>
+          <div class="card-sub">
+            Après transparisation des fonds détenus. Cliquez une ligne pour voir d'où elle vient.
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="exposure-type" class="visually-hidden">Dimension d'analyse</label
+        ><select id="exposure-type" [(ngModel)]="exposureType" (ngModelChange)="loadExposure()">
+          @for (type of types; track type[0]) {
+            <option [value]="type[0]">{{ type[1] }}</option>
+          }
+        </select>
+      </div>
+      @if (exposureLoading()) {
+        <div class="loading" role="status">Chargement…</div>
+      }
+      @if (exposureError()) {
+        <div class="banner error" role="alert">⚠ {{ exposureError() }}</div>
+      }
+      <salto-bar-list [items]="exposureRows()" />
+      @if (detailLoading()) {
+        <div class="loading" role="status">Chargement…</div>
+      }
+      @if (detailError()) {
+        <div class="banner error" role="alert">⚠ {{ detailError() }}</div>
+      }
+      @if (detail(); as exposure) {
+        <div class="grid exposure-detail">
+          <h3 class="card-title">
+            Détail : {{ label(selected() || '') }}, {{ pct(exposure.totalPct) }} au total
+          </h3>
+          <div class="small muted">
+            {{ pct(exposure.directPct) }} en direct, {{ pct(exposure.lookThroughPct) }} via des
+            fonds détenus.
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr>
+                  <th scope="col">Ligne</th>
+                  <th scope="col">Origine</th>
+                  <th scope="col" class="num">Poids</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of exposure.contributions.slice(0, 12); track $index) {
+                  <tr>
+                    <td>{{ row.name }}</td>
+                    <td>{{ row.via === 'Direct' ? 'Direct' : 'Via ' + row.via }}</td>
+                    <td class="num">{{ pct(row.weightPct) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Positions</h2>
+          <div class="card-sub">
+            {{ positions().length }} lignes, dont {{ fundCount() }} fonds transparisés
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col">Ligne</th>
+              <th scope="col">Type</th>
+              <th scope="col">Secteur</th>
+              <th scope="col">Pays</th>
+              <th scope="col" class="num">Poids</th>
+              <th scope="col" class="num">Benchmark</th>
+              <th scope="col" class="num">Écart actif</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of positions(); track $index) {
+              <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.type === 'FUND' ? 'Fonds' : 'Action' }}</td>
+                <td>{{ label(row.sector) }}</td>
+                <td>{{ row.country }}</td>
+                <td class="num">{{ pct(row.weightPct) }}</td>
+                <td class="num">{{ pct(row.benchmarkWeightPct) }}</td>
+                <td class="num">{{ signedPt(row.weightPct - row.benchmarkWeightPct) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+} @else {
+  <div class="loading" role="status">Chargement…</div>
+}

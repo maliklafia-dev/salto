@@ -1,0 +1,42 @@
+name: Verify SALTO
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm run setup
+      - run: npm --prefix frontend exec -- playwright install --with-deps chromium
+      - run: npm test
+      - run: docker build --tag salto:ci .
+      - name: Smoke-test the public demo container
+        run: |
+          docker run --detach --name salto-ci --publish 127.0.0.1:8080:8080 \
+            --env SERVER_ADDRESS=0.0.0.0 --env MARKET_LIVE_ENABLED=false \
+            --env SPRING_AI_MCP_SERVER_ENABLED=false \
+            --env 'AUDIT_URL=jdbc:h2:mem:salto-ci;DB_CLOSE_DELAY=-1' salto:ci
+          trap 'docker logs salto-ci; docker rm --force salto-ci' EXIT
+          curl --fail --silent --show-error --retry 30 --retry-connrefused \
+            --retry-delay 1 http://127.0.0.1:8080/api/copilot/status
+          curl --fail --silent --show-error http://127.0.0.1:8080/api/portfolios > /dev/null
+          curl --fail --silent --show-error http://127.0.0.1:8080/ > /dev/null

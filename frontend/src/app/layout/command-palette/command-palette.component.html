@@ -1,0 +1,35 @@
+<dialog
+  #dialog
+  class="command-dialog"
+  aria-labelledby="command-title"
+  (cancel)="cancel($event)"
+  (keydown)="navigate($event)"
+>
+  <div class="row command-head">
+    <h2 id="command-title">Commandes rapides</h2>
+    <button class="btn" type="button" (click)="dismiss()">Fermer</button>
+  </div>
+  <div class="field">
+    <label for="command-search">Rechercher une commande</label
+    ><input
+      #search
+      id="command-search"
+      type="search"
+      autocomplete="off"
+      (input)="query.set($any($event.target).value)"
+    />
+  </div>
+  <div class="command-list">
+    @for (command of commands; track command.title) {
+      <button class="demo" type="button" (click)="execute(command)">
+        {{ command.title }}<small>{{ command.subtitle }}</small>
+      </button>
+    } @empty {
+      <p class="muted">Aucune commande correspondante.</p>
+    }
+  </div>
+  <p class="small muted">
+    Flèches pour parcourir, Entrée pour lancer, Échap pour fermer. Raccourcis 1 à 9 hors des champs
+    de saisie.
+  </p>
+</dialog>

@@ -1,0 +1,73 @@
+<div class="view">
+  <div class="view-head">
+    <div>
+      <h1>Réglages</h1>
+      <p>
+        Personnalisez la lecture des analyses et l’espace de travail, sans modifier le mandat réel.
+      </p>
+    </div>
+  </div>
+  <form #form class="grid" novalidate (ngSubmit)="save(form)">
+    @for (group of groups; track group.title) {
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">{{ group.title }}</h2>
+            <div class="card-sub">{{ group.description }}</div>
+          </div>
+        </div>
+        <div class="preference-grid">
+          @if (group.title === 'Sources et connexion') {
+            <label for="source-details" class="row"
+              ><input
+                id="source-details"
+                name="details"
+                type="checkbox"
+                [(ngModel)]="details"
+              />Afficher les détails des sources</label
+            >
+          }
+          @for (field of group.fields; track field.key) {
+            <div class="field">
+              <label [for]="'preference-' + field.key">{{ field.label }}</label>
+              @if (field.choices) {
+                <select
+                  [id]="'preference-' + field.key"
+                  [name]="field.key"
+                  [(ngModel)]="values[field.key]"
+                >
+                  @for (choice of field.choices; track choice[0]) {
+                    <option [value]="choice[0]">{{ choice[1] }}</option>
+                  }
+                </select>
+              } @else {
+                <input
+                  [id]="'preference-' + field.key"
+                  [name]="field.key"
+                  type="number"
+                  [min]="field.min ?? 0"
+                  [max]="field.max ?? 100"
+                  [step]="field.step ?? 1"
+                  required
+                  [(ngModel)]="values[field.key]"
+                />
+              }
+            </div>
+          }
+        </div>
+        @if (group.title === 'Sources et connexion') {
+          <p class="small muted">
+            L’actualisation de secours intervient si le flux est interrompu. Elle ne modifie pas la
+            cadence de diffusion du serveur.
+          </p>
+        }
+      </section>
+    }
+    <div role="alert">{{ error }}</div>
+    <div role="status">{{ status }}</div>
+    <div class="row">
+      <button class="btn btn-primary" type="submit">Enregistrer les réglages</button
+      ><button class="btn" type="button" (click)="reset()">Réinitialiser les réglages</button>
+    </div>
+  </form>
+</div>

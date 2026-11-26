@@ -1,0 +1,10 @@
+@if (store.isSandbox()) {
+  <div class="banner sandbox" role="status">
+    <span class="badge sandbox">Bac à sable</span
+    ><span class="grow"
+      >Limites hypothétiques actives, le mandat réel n'est pas modifié. {{ changes }}</span
+    ><button class="btn" type="button" (click)="store.setOverrides({})">
+      Revenir au mandat réel
+    </button>
+  </div>
+}

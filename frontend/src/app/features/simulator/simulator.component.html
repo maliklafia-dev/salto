@@ -1,0 +1,225 @@
+<div class="view">
+  <div class="view-head">
+    <div>
+      <h1>Simulateur pré-trade</h1>
+      <p>
+        Ajustez un scénario : les moteurs Java calculent ses effets. Le portefeuille réel reste
+        inchangé et aucun ordre n’est envoyé.
+      </p>
+    </div>
+  </div>
+  <salto-sandbox-banner />
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Ordres</h2>
+        <div class="card-sub">
+          Montants de base, puis mise à l’échelle commune. Les changements sont recalculés après une
+          courte pause.
+        </div>
+      </div>
+    </div>
+    <salto-orders-editor [orders]="orders" (ordersChange)="setOrders($event)" />
+    <div class="console-controls">
+      <div class="field">
+        <label for="order-size">Taille des ordres</label>
+        <div>
+          <input
+            id="order-size"
+            type="range"
+            min="10"
+            max="200"
+            step="10"
+            [(ngModel)]="size"
+            (ngModelChange)="scenarioChanged()"
+          />
+          <output for="order-size">{{ size }} %</output>
+        </div>
+      </div>
+      <div class="field">
+        <label for="hypothetical-issuer-limit">Limite émetteur hypothétique</label>
+        <div>
+          <input
+            id="hypothetical-issuer-limit"
+            type="range"
+            [min]="limitMin"
+            [max]="limitMax"
+            [step]="limitStep"
+            [disabled]="realIssuerLimit == null"
+            [(ngModel)]="limit"
+            (ngModelChange)="limitChanged()"
+          />
+          <output for="hypothetical-issuer-limit">{{ limitLabel }}</output>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn btn-primary" type="button" (click)="analyse()">Analyser</button>
+      <button
+        class="btn"
+        type="button"
+        [disabled]="actionPending || !complete"
+        (click)="runAction('capacity')"
+      >
+        Taille maximale conforme
+      </button>
+      <button
+        class="btn"
+        type="button"
+        [disabled]="!actualApproved || actionPending"
+        (click)="runAction('orderDraft')"
+      >
+        Préparer le brouillon
+      </button>
+      <button
+        class="btn"
+        type="button"
+        [disabled]="!complete || opinionPending"
+        (click)="requestOpinion()"
+      >
+        Demander un second avis
+      </button>
+    </div>
+    <div class="row">
+      <span class="small muted">Exemples :</span>
+      @for (example of examples; track example.title) {
+        <button class="btn" type="button" (click)="setOrders(example.orders)">
+          {{ example.title }}
+        </button>
+      }
+    </div>
+  </section>
+  <div role="status" class="small muted">{{ notice }}</div>
+  @if (failure) {
+    <div class="banner error" role="alert">⚠ {{ failure }}</div>
+  }
+  <div class="grid">
+    @if (simulation) {
+      <salto-widget type="simulation" [data]="simulation" [inView]="true" />
+    }
+    @if (compliance) {
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Conformité du mandat réel</h2>
+            <div class="card-sub">
+              Seul ce verdict peut permettre la préparation d’un brouillon.
+            </div>
+          </div>
+        </div>
+        <salto-widget type="compliance" [data]="compliance" [inView]="true" />
+      </section>
+    }
+    @if (hypothetical) {
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Bac à sable · limites hypothétiques</h2>
+            <div class="card-sub">
+              Ce résultat ne modifie ni le mandat réel ni l’autorisation du brouillon.
+            </div>
+          </div>
+          <span class="badge sandbox">Hypothétique</span>
+        </div>
+        <salto-widget type="compliance" [data]="hypothetical" [inView]="true" />
+      </section>
+    }
+  </div>
+  @if (risk) {
+    <salto-risk-panel [report]="risk" [preferences]="preferences" />
+  }
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Tester un choc</h2>
+        <div class="card-sub">
+          Le serveur applique les hypothèses de choc aux expositions avant et après les ordres.
+        </div>
+      </div>
+    </div>
+    <div class="console-controls">
+      <div class="field">
+        <label for="stress-scenario">Scénario de choc</label>
+        <select id="stress-scenario" [(ngModel)]="scenario" (ngModelChange)="shockChanged()">
+          @for (option of stressOptions; track option[0]) {
+            <option [value]="option[0]">{{ option[1] }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="stress-scale">Intensité du choc</label>
+        <div>
+          <input
+            id="stress-scale"
+            type="range"
+            min="0"
+            max="2"
+            step="0.1"
+            [(ngModel)]="scale"
+            (ngModelChange)="shockChanged()"
+          />
+          <output for="stress-scale">{{ decimal2(scale) }} ×</output>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div role="status" class="small muted">{{ stressNotice }}</div>
+  @if (stressError) {
+    <div class="banner error" role="alert">⚠ {{ stressError }}</div>
+  }
+  @if (stress) {
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Choc hypothétique</h2>
+          <div class="card-sub">
+            {{ stressNames[stress.scenario] }} · intensité {{ decimal2(stress.scale) }} ×.
+            Hypothèses sectorielles fixes, cash non choqué.
+          </div>
+        </div>
+        <span class="badge sandbox">Hypothétique</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col">Mesure</th>
+              <th scope="col" class="num">Avant</th>
+              <th scope="col" class="num">Après</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Variation de valeur</td>
+              <td class="num">{{ fraction(stress.beforeReturnFraction) }}</td>
+              <td class="num">{{ fraction(stress.afterReturnFraction) }}</td>
+            </tr>
+            <tr>
+              <td>Impact en euros</td>
+              <td class="num">{{ eur(stress.beforePnlEur) }}</td>
+              <td class="num">{{ eur(stress.afterPnlEur) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+  @if (opinionPending) {
+    <div class="loading" role="status">Second avis en cours…</div>
+  }
+  @if (opinionNotice) {
+    <p class="banner warn" role="status">{{ opinionNotice }}</p>
+  }
+  @if (opinionError) {
+    <div class="banner error" role="alert">⚠ {{ opinionError }}</div>
+  }
+  @if (opinion) {
+    <salto-opinion-panel [opinion]="opinion" [portfolioId]="portfolioId" [valid]="opinionValid" />
+  }
+  @if (actionError) {
+    <div class="banner error" role="alert">⚠ {{ actionError }}</div>
+  }
+  @if (extra) {
+    <salto-widget [type]="extra.type" [data]="extra.data" [inView]="true" />
+  }
+</div>

@@ -1,0 +1,64 @@
+<div class="view">
+  <div class="view-head">
+    <div>
+      <h1>Comparateur de scénarios</h1>
+      <p>
+        Jusqu'à quatre réallocations côte à côte : risque, carbone, rotation et verdict du mandat,
+        face au portefeuille actuel.
+      </p>
+    </div>
+  </div>
+  <salto-sandbox-banner />
+  <div class="grid cols-2">
+    @for (scenario of scenarios(); track scenario.id; let index = $index) {
+      <div class="card scenario-card flat">
+        <div class="row">
+          <span class="card-sub">Scénario {{ index + 1 }}</span
+          ><span class="grow"></span
+          ><button
+            class="btn btn-ghost"
+            type="button"
+            aria-label="Supprimer le scénario"
+            [hidden]="scenarios().length === 1"
+            (click)="removeScenario(scenario.id)"
+          >
+            Supprimer
+          </button>
+        </div>
+        <input
+          type="text"
+          aria-label="Nom du scénario"
+          maxlength="40"
+          placeholder="Nom du scénario"
+          [ngModel]="scenario.name"
+          (ngModelChange)="updateName(scenario, $event)"
+        />
+        <salto-orders-editor
+          [orders]="scenario.orders"
+          (ordersChange)="updateOrders(scenario, $event)"
+        />
+      </div>
+    }
+  </div>
+  <div class="row">
+    <button class="btn" type="button" [disabled]="scenarios().length >= 4" (click)="addScenario()">
+      + Ajouter un scénario</button
+    ><button class="btn btn-primary" type="button" [disabled]="loading()" (click)="compare()">
+      Comparer
+    </button>
+  </div>
+  @if (notice()) {
+    <div role="status">{{ notice() }}</div>
+  }
+  <div aria-live="polite">
+    @if (loading()) {
+      <div class="loading" role="status">Comparaison en cours…</div>
+    }
+    @if (error()) {
+      <div class="banner error" role="alert">⚠ {{ error() }}</div>
+    }
+    @if (result(); as comparison) {
+      <salto-widget type="scenarios" [data]="comparison" [inView]="true" />
+    }
+  </div>
+</div>

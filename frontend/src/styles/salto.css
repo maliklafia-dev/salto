@@ -1,0 +1,65 @@
+salto-root {
+  display: block;
+}
+salto-widget,
+salto-bar-list,
+salto-diverging-bars,
+salto-paired-bars,
+salto-gauge,
+salto-donut,
+salto-sandbox-banner,
+salto-orders-editor,
+salto-risk-panel,
+salto-opinion-panel,
+salto-markdown {
+  display: block;
+  min-width: 0;
+}
+.brand {
+  gap: 10px;
+  flex-shrink: 0;
+}
+.brand-logo {
+  display: block;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+.brand-logo-full {
+  width: 144px;
+  height: 52px;
+}
+.brand-logo-mark {
+  display: none;
+  width: 48px;
+  height: 48px;
+}
+.exposure-detail {
+  margin-top: 16px;
+}
+.journal-actions {
+  margin-top: 12px;
+}
+.journal-integrity {
+  margin-bottom: 12px;
+}
+.legend .series-a {
+  background: var(--series-a);
+}
+.legend .series-b {
+  background: var(--series-b);
+}
+@media (max-width: 1280px) {
+  .brand-sub {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .brand-logo-full {
+    display: none;
+  }
+  .brand-logo-mark {
+    display: block;
+  }
+}

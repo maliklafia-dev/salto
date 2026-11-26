@@ -1,0 +1,37 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "SALTO"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/target": true,
+      "**/dist": true,
+      "**/.angular": true,
+      "**/out-tsc": true,
+      "**/test-results": true,
+      "**/playwright-report": true,
+      "**/__pycache__": true,
+      ".workflow": true,
+      ".memory": true,
+      ".claude": true,
+      ".serena": true,
+      ".tools": true,
+      ".idea": true,
+      ".vscode": true,
+      "data": true,
+      "**/*.local.md": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/target": true,
+      "**/dist": true,
+      ".workflow": true,
+      ".tools": true,
+      "data": true
+    }
+  }
+}
