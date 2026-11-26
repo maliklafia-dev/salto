@@ -11,7 +11,10 @@ import {
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { ApiService } from '../../core/api/api.service';
 import { PortfolioStore } from '../../core/state/portfolio.store';
-import { PreferencesStore } from '../../core/preferences/preferences.store';
+import {
+  ASSISTANT_OVERLAY_QUERY,
+  PreferencesStore,
+} from '../../core/preferences/preferences.store';
 import { Demo } from '../../core/api/api.models';
 import { AssistantComponent } from '../assistant/assistant.component';
 import { CommandPaletteComponent } from '../command-palette/command-palette.component';
@@ -36,7 +39,7 @@ export class ShellComponent implements OnDestroy {
   readonly ready = signal(false);
   readonly error = signal('');
   readonly dark = signal(false);
-  private readonly media = matchMedia('(max-width:1280px)');
+  private readonly media = matchMedia(ASSISTANT_OVERLAY_QUERY);
   readonly small = signal(this.media.matches);
   readonly overlay = computed(
     () =>

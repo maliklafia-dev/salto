@@ -58,10 +58,15 @@
         class="btn"
         id="commands-toggle"
         type="button"
+        aria-label="Commandes rapides"
         aria-keyshortcuts="Control+k Meta+k"
         (click)="palette?.open()"
       >
-        Commandes rapides <span class="key-hint">Ctrl K</span></button
+        <svg class="commands-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m13 3-8 11h6l-1 7 9-11h-6l1-7z" />
+        </svg>
+        <span class="commands-label">Commandes rapides</span>
+        <span class="key-hint" aria-hidden="true">Ctrl K</span></button
       ><button
         class="btn chat-toggle"
         id="chat-toggle"

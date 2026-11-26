@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+export const ASSISTANT_OVERLAY_QUERY = '(max-width: 1280px)';
 export const PREFERENCE_KEY = 'foa-console-preferences-v1';
 const DEFAULTS = {
   version: 1,
@@ -85,7 +86,7 @@ function validated(value: any): Preferences {
 
 function defaultsForViewport(): Preferences {
   const defaults = copy(DEFAULTS);
-  defaults.assistant.visible = !globalThis.matchMedia?.('(max-width: 860px)').matches;
+  defaults.assistant.visible = !globalThis.matchMedia?.(ASSISTANT_OVERLAY_QUERY).matches;
   return defaults;
 }
 
